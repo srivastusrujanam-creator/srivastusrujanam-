@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>శ్రీ వాస్తు సృజనం</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Noto Sans Telugu', Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 10px; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
+            overflow: hidden; 
+        }
+        .header { 
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 50%, #4ECDC4 100%); 
+            color: white; 
+            padding: 25px 15px; 
+            text-align: center; 
+        }
+        .header h1 { 
+            font-size: 2em; 
+            margin-bottom: 5px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3); 
+        }
+        .header p { 
+            font-size: 1em; 
+            opacity: 0.95; 
+        }
+        
+        .nav-tabs { 
+            display: flex;
+            flex-wrap: wrap;
+            background: #f8f9fa; 
+            border-bottom: 3px solid #dee2e6;
+        }
+        .nav-tab { 
+            flex: 1 1 auto;
+            min-width: 80px;
+            padding: 12px 8px; 
+            cursor: pointer; 
+            border: none; 
+            background: none; 
+            font-weight: 600; 
+            color: #6c757d; 
+            transition: all 0.3s; 
+            text-align: center; 
+            font-size: 0.75em;
+            border-right: 1px solid #dee2e6;
+        }
+        .nav-tab:last-child { border-right: none; }
+        .nav-tab .icon { 
+            display: block;
+            font-size: 1.5em; 
+            margin-bottom: 3px;
+        }
+        .nav-tab:hover { background: #e9ecef; }
+        .nav-tab.active { 
+            color: #FF6B6B; 
+            background: white; 
+            border-bottom: 4px solid #FF6B6B; 
+        }
+        
+        .content { 
+            padding: 20px; 
+            max-height: 60vh; 
+            overflow-y: auto; 
+        }
+        .tab-content { display: none; }
+        .tab-content.active { 
+            display: block; 
+            animation: fadeIn 0.4s; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .direction-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 2px; 
+            background: #dee2e6; 
+            border: 3px solid #495057; 
+            margin: 20px auto; 
+            max-width: 350px; 
+        }
+        .direction-cell { 
+            background: white; 
+            padding: 12px; 
+            text-align: center; 
+            min-height: 90px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            font-size: 0.9em;
+        }
+        .direction-cell.center { 
+            background: linear-gradient(135deg, #FFD89B 0%, #19547B 100%); 
+            color: white; 
+            font-weight: bold; 
+        }
+        .direction-name { 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+        }
+        
+        .card { 
+            background: #f8f9fa; 
+            border-radius: 10px; 
+            padding: 18px; 
+            margin: 15px 0; 
+            border-left: 5px solid #FF6B6B; 
+        }
+        .card h3 { 
+            color: #495057; 
+            margin-bottom: 12px; 
+            font-size: 1.2em;
+        }
+        
+        .tip-box { 
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin: 8px 0; 
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .tip-box strong { color: #495057; }
+        
+        .plant-card { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border: 2px solid #28a745; 
+        }
+        .plant-card h4 { 
+            color: #28a745; 
+            margin-bottom: 10px; 
+        }
+        
+        .dos-donts { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            margin: 15px 0; 
+        }
+        .dos, .donts { 
+            padding: 15px; 
+            border-radius: 10px; 
+        }
+        .dos { 
+            background: #d4edda; 
+            border: 3px solid #28a745; 
+        }
+        .donts { 
+            background: #f8d7da; 
+            border: 3px solid #dc3545; 
+        }
+        .dos h4 { 
+            color: #155724; 
+            margin-bottom: 10px; 
+            font-size: 1.1em;
+        }
+        .donts h4 { 
+            color: #721c24; 
+            margin-bottom: 10px; 
+            font-size: 1.1em;
+        }
+        
+        .contact-card { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border-radius: 12px; 
+            padding: 25px; 
+            text-align: center; 
+            margin: 15px 0;
+        }
+        .contact-card h3 { 
+            margin-bottom: 15px; 
+            font-size: 1.5em;
+        }
+        .contact-info { 
+            background: rgba(255,255,255,0.2); 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 15px 0; 
+        }
+        
+        .vedic-box { 
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); 
+            padding: 18px; 
+            border-radius: 12px; 
+            margin: 15px 0; 
+            border: 3px solid #ff9068; 
+        }
+        .vedic-box h4 { 
+            margin-bottom: 12px; 
+            color: #8b4513; 
+            font-size: 1.2em;
+        }
+        
+        .puratana-box { 
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); 
+            padding: 18px; 
+            border-radius: 12px; 
+            margin: 15px 0; 
+            border: 3px solid #d299c2; 
+        }
+        .puratana-box h4 { 
+            margin-bottom: 12px; 
+            color: #663399; 
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 768px) {
+            .dos-donts { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.6em; }
+            .content { max-height: 55vh; }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-tab { 
+                font-size: 0.7em; 
+                padding: 10px 5px;
+            }
+            .nav-tab .icon { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ శ్రీ వాస్తు సృజనం</h1>
+            <p>పురాతన వాస్తు శాస్త్ర జ్ఞానం</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('gruha')">
+                <span class="icon">🏡</span>
+                <span>గృహ వాస్తు</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('disha')">
+                <span class="icon">🧭</span>
+                <span>దిశ వాస్తు</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('vedic')">
+                <span class="icon">📖</span>
+                <span>వేద వాస్తు</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('puratana')">
+                <span class="icon">🕉️</span>
+                <span>పురాతన</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('pooja')">
+                <span class="icon">📿</span>
+                <span>పూజా గది</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('plants')">
+                <span class="icon">🌱</span>
+                <span>మొక్కలు</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('dodonts')">
+                <span class="icon">❌</span>
+                <span>నిబంధనలు</span>
+            </button>
+            <button class="nav-tab" onclick="showTab('contact')">
+                <span class="icon">📞</span>
+                <span>సంప్రదించండి</span>
+            </button>
+        </div>
+
+        <div class="content">
+            <!-- Gruha Vastu Tab -->
+            <div id="gruha" class="tab-content active">
+                <div class="card">
+                    <h3>🏡 గృహ వాస్తు శాస్త్రం</h3>
+                    <p style="line-height: 1.8;">వాస్తు శాస్త్రం పంచభూతాలు మరియు దిశల మధ్య సమతుల్యతను సృష్టిస్తుంది.</p>
+                    <ul style="margin: 12px 0 0 20px; line-height: 2;">
+                        <li>✨ సానుకూల శక్తి ప్రవాహం</li>
+                        <li>🏡 ఆరోగ్యం మరియు శ్రేయస్సు</li>
+                        <li>💰 ఆర్థిక వృద్ధి</li>
+                        <li>🧘 మానసిక శాంతి</li>
+                        <li>🌟 కుటుంబ సామరస్యం</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>గదుల వాస్తు మార్గదర్శకత్వం</h3>
+                    <div class="tip-box"><strong>🛋️ హాల్:</strong> తూర్పు లేదా ఉత్తరంలో, తేలికైన ఫర్నిచర్</div>
+                    <div class="tip-box"><strong>🛏️ పడక గది:</strong> నైరుతిలో, దక్షిణం వైపు తల</div>
+                    <div class="tip-box"><strong>🍳 వంటగది:</strong> ఆగ్నేయంలో, తూర్పు చూసి వంట</div>
+                    <div class="tip-box"><strong>🚿 స్నానాల గది:</strong> వాయవ్యం లేదా పడమరలో</div>
+                    <div class="tip-box"><strong>📚 చదువు గది:</strong> తూర్పు లేదా ఉత్తరంలో</div>
+                    <div class="tip-box"><strong>🚪 ముఖ్య ద్వారం:</strong> తూర్పు లేదా ఉత్తరంలో</div>
+                </div>
+            </div>
+
+            <!-- Disha Vastu Tab -->
+            <div id="disha" class="tab-content">
+                <div class="card">
+                    <h3>🧭 వాస్తు పురుష మండలం</h3>
+                    <div class="direction-grid">
+                        <div class="direction-cell">
+                            <div class="direction-name">ఈశాన్యం</div>
+                            <div>శివుడు</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">ఉత్తరం</div>
+                            <div>కుబేరుడు</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">వాయవ్యం</div>
+                            <div>వాయుదేవుడు</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">తూర్పు</div>
+                            <div>సూర్యుడు</div>
+                        </div>
+                        <div class="direction-cell center">
+                            <div class="direction-name">బ్రహ్మస్థానం</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">పడమర</div>
+                            <div>వరుణుడు</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">ఆగ్నేయం</div>
+                            <div>అగ్ని</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">దక్షిణం</div>
+                            <div>యముడు</div>
+                        </div>
+                        <div class="direction-cell">
+                            <div class="direction-name">నైరుతి</div>
+                            <div>నిరుతి</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>దిక్కుల వివరాలు</h3>
+                    <div class="tip-box"><strong>తూర్పు:</strong> సూర్యోదయ దిశ - కిటికీలు, తలుపులు</div>
+                    <div class="tip-box"><strong>ఉత్తరం:</strong> ధన వృద్ధి - నీటి వనరులు</div>
+                    <div class="tip-box"><strong>ఈశాన్యం:</strong> పవిత్ర దిశ - పూజా గది</div>
+                    <div class="tip-box"><strong>ఆగ్నేయం:</strong> అగ్ని దిశ - వంటగది</div>
+                    <div class="tip-box"><strong>నైరుతి:</strong> స్థిరత్వం - మాస్టర్ బెడ్‌రూమ్</div>
+                    <div class="tip-box"><strong>దక్షిణం:</strong> శక్తి - భారీ వస్తువులు</div>
+                    <div class="tip-box"><strong>పడమర:</strong> జలం - పిల్లల గదులు</div>
+                    <div class="tip-box"><strong>వాయవ్యం:</strong> గాలి - అతిథి గదులు</div>
+                </div>
+            </div>
+
+            <!-- Vedic Vastu Tab -->
+            <div id="vedic" class="tab-content">
+                <div class="card">
+                    <h3>📖 వేద వాస్తు శాస్త్రం</h3>
+                    <p style="line-height: 1.8;">వేద వాస్తు వేదాల ఆధారంగా రూపొందించబడిన పురాతన నిర్మాణ శాస్త్రం.</p>
+                </div>
+                
+                <div class="vedic-box">
+                    <h4>🔱 వేద వాస్తు సూత్రాలు</h4>
+                    <div class="tip-box"><strong>సూర్య సిద్ధాంతం:</strong> సూర్యుడి మార్గం ప్రకారం ఇల్లు నిర్మించాలి</div>
+                    <div class="tip-box"><strong>పంచభూత సమతుల్యత:</strong> భూమి, జలం, అగ్ని, వాయువు, ఆకాశం సమతుల్యత</div>
+                    <div class="tip-box"><strong>దేవతా స్థానాలు:</strong> ప్రతి దిశకు ఒక దేవత</div>
+                    <div class="tip-box"><strong>యజ్ఞ స్థలం:</strong> ఇంటి మధ్య భాగం ఖాళీగా</div>
+                </div>
+
+                <div class="card">
+                    <h3>వేద వాస్తు నిర్మాణం</h3>
+                    <div class="tip-box"><strong>🏗️ భూమి ఎంపిక:</strong> ఉత్తరం లేదా తూర్పు వాలు శుభం</div>
+                    <div class="tip-box"><strong>📐 అమరిక:</strong> చతురస్రాకారం లేదా దీర్ఘచతురస్రం</div>
+                    <div class="tip-box"><strong>🚪 ప్రవేశ ద్వారం:</strong> తూర్పు లేదా ఉత్తరం అత్యంత శుభం</div>
+                    <div class="tip-box"><strong>⛰️ ఎత్తు:</strong> నైరుతి ఎత్తుగా, ఈశాన్య తక్కువగా</div>
+                </div>
+
+                <div class="vedic-box">
+                    <h4>🕉️ వేద ఆచారాలు</h4>
+                    <div class="tip-box"><strong>గృహప్రవేశం:</strong> శుభ ముహూర్తంలో వాస్తు పూజ</div>
+                    <div class="tip-box"><strong>వాస్తు పూజ:</strong> నిర్మాణానికి ముందు పూజ తప్పనిసరి</div>
+                    <div class="tip-box"><strong>నిత్య కార్యక్రమాలు:</strong> ఈశాన్యంలో దీపం, తులసి పూజ</div>
+                    <div class="tip-box"><strong>శుద్ధి:</strong> గంగా జలం, పంచగవ్యంతో శుద్ధి</div>
+                </div>
+            </div>
+
+            <!-- Puratana Vastu Tab -->
+            <div id="puratana" class="tab-content">
+                <div class="card">
+                    <h3>🕉️ పురాతన వాస్తు శాస్త్రం</h3>
+                    <p style="line-height: 1.8;">పురాతన వాస్తు శాస్త్రం మన పూర్వీకుల అనుభవ జ్ఞానం. వేల సంవత్సరాల పరీక్షించబడిన సూత్రాలు.</p>
+                </div>
+
+                <div class="puratana-box">
+                    <h4>🏛️ పురాతన నిర్మాణ పద్ధతులు</h4>
+                    <div class="tip-box"><strong>రాయి & మట్టి:</strong> సహజ పదార్థాలతో నిర్మాణం</div>
+                    <div class="tip-box"><strong>గోడల మందం:</strong> మందమైన గోడలు - వేసవిలో చల్లగా</div>
+                    <div class="tip-box"><strong>అంగళం:</strong> ఇంటి మధ్య ఓపెన్ స్పేస్</div>
+                    <div class="tip-box"><strong>జాళి పని:</strong> కిటికీలలో రాతి జాళి</div>
+                </div>
+
+                <div class="card">
+                    <h3>పురాతన గృహ అమరిక</h3>
+                    <div class="tip-box"><strong>🏠 ఇంటి నమూనా:</strong> చదరపు ఇల్లు, మధ్యలో అంగళం</div>
+                    <div class="tip-box"><strong>🌳 తులసి కోట:</strong> అంగళం మధ్యలో తులసి కోట</div>
+                    <div class="tip-box"><strong>🪑 మేడ:</strong> గది ముందు కూర్చోవడానికి మేడ</div>
+                    <div class="tip-box"><strong>💧 నీటి తొట్టి:</strong> ఈశాన్యంలో నీటి తొట్టి</div>
+                    <div class="tip-box"><strong>🏺 నిల్వ:</strong> నైరుతిలో ధాన్యం నిల్వ</div>
+                </div>
+
+                <div class="puratana-box">
+                    <h4>📜 పురాతన తెలుగు సూక్తులు</h4>
+                    <div class="tip-box"><strong>"తూర్పు ముఖం తులసి ముఖం"</strong></div>
+                    <div class="tip-box"><strong>"ఈశాన్యం ఈశ్వర స్థానం"</strong></div>
+                    <div class="tip-box"><strong>"నైరుతి బల స్థానం"</strong></div>
+                    <div class="tip-box"><strong>"మధ్య భాగం దేవుడి నివాసం"</strong></div>
+                </div>
+
+                <div class="card">
+                    <h3>పురాతన పరిష్కారాలు</h3>
+                    <div class="tip-box"><strong>🔔 గంట & శంఖం:</strong> ప్రవేశ ద్వారం వద్ద</div>
+                    <div class="tip-box"><strong>🌾 ధాన్యం:</strong> నాలుగు మూలల్లో ధాన్య కుండలు</div>
+                    <div class="tip-box"><strong>🔥 అగ్ని హోమం:</strong> దోషాలకు హోమం</div>
+                    <div class="tip-box"><strong>🧿 దృష్టి దోష నివారణ:</strong> నిమ్మకాయ, మిరప</div>
+                </div>
+            </div>
+
+            <!-- Pooja Room Tab -->
+            <div id="pooja" class="tab-content">
+                <div class="card">
+                    <h3>📿 పూజా గది వాస్తు</h3>
+                    <div class="dos-donts">
+                        <div class="dos">
+                            <h4>✅ చేయవలసినవి</h4>
+                            <ul style="margin-left: 18px; line-height: 2;">
+                                <li>ఈశాన్య దిశలో</li>
+                                <li>తూర్పు లేదా ఉత్తరం చూసి</li>
+                                <li>శుభ్రంగా ఉంచండి</li>
+                                <li>తెల్ల రంగులు</li>
+                                <li>మంచి వెలుతురు</li>
+                                <li>ధూపం, దీపం నిత్యం</li>
+                            </ul>
+                        </div>
+                        <div class="donts">
+                            <h4>❌ చేయకూడనివి</h4>
+                            <ul style="margin-left: 18px; line-height: 2;">
+                                <li>దక్షిణం లేదా నైరుతిలో</li>
+                                <li>స్నానాల గది పక్కన</li>
+                                <li>వంటగది కింద</li>
+                                <li>మెట్ల క్రింద</li>
+                                <li>చీకటిగా ఉంచడం</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>పూజా గది అమరిక</h3>
+                    <div class="tip-box"><strong>దేవుళ్ళు:</strong> తూర్పు లేదా పడమర గోడన</div>
+                    <div class="tip-box"><strong>దీపం:</strong> ఈశాన్య మూలలో</div>
+                    <div class="tip-box"><strong>పూజా సామగ్రి:</strong> శుభ్రమైన పెట్టెల్లో</div>
+                    <div class="tip-box"><strong>నీటి గిన్నె:</strong> ఉత్తర వైపు</div>
+                </div>
+            </div>
+
+            <!-- Plants Tab -->
+            <div id="plants" class="tab-content">
+                <div class="card">
+                    <h3>🌱 మొక్కలు & తులసి వాస్తు</h3>
+                </div>
+                <div class="plant-card">
+                    <h4>🌿 తులసి మొక్క</h4>
+                    <p><strong>స్థానం:</strong> ఈశాన్యం, తూర్పు లేదా ఉత్తరం</p>
+                    <p><strong>ప్రయోజనాలు:</strong> పవిత్రత, ఆరోగ్యం, శుభం</p>
+                    <p><strong>చిట్కా:</strong> ప్రతిరోజు నీరు పోయండి</p>
+                </div>
+                <div class="plant-card">
+                    <h4>🍀 శుభ మొక్కలు</h4>
+                    <p><strong>డబ్బు మొక్క:</strong> ధన వృద్ధికి ఆగ్నేయంలో</p>
+                    <p><strong>అలోవేరా:</strong> ఉత్తరం లేదా తూర్పులో</p>
+                    <p><strong>బాంబూ:</strong> తూర్పులో అదృష్టానికి</p>
+                    <p><strong>గులాబీ:</strong> తూర్పు లేదా ఉత్తరంలో</p>
+                </div>
+                <div class="card">
+                    <h3>మొక్కల అమరిక</h3>
+                    <div class="dos-donts">
+                        <div class="dos">
+                            <h4>✅ మంచివి</h4>
+                            <ul style="margin-left: 18px; line-height: 2;">
+                                <li>పువ్వుల మొక్కలు ముందు</li>
+                                <li>పెద్ద చెట్లు నైరుతి</li>
+                                <li>తులసి ఈశాన్యంలో</li>
+                                <li>పచ్చ మొక్కలు తూర్పు</li>
+                            </ul>
+                        </div>
+                        <div class="donts">
+                            <h4>❌ చెడ్డవి</h4>
+                            <ul style="margin-left: 18px; line-height: 2;">
+                                <li>ముళ్ళ మొక్కలు ఇంటి ముందు</li>
+                                <li>పాడైన మొక్కలు</li>
+                                <li>దట్టమైన చెట్లు ఈశాన్యంలో</li>
+                                <li>పాల మొక్కలు ఇంట్లో</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Do's and Don'ts Tab -->
+            <div id="dodonts" class="tab-content">
+                <div class="card">
+                    <h3>❌ వాస్తు నిబంధనలు</h3>
+                </div>
+                <div class="dos-donts">
+                    <div class="dos">
+                        <h4>✅ ఖచ్చితంగా చేయండి</h4>
+                        <ul style="margin-left: 18px; line-height: 2;">
+                            <li>ఇంటిని శుభ్రంగా ఉంచండి</li>
+                            <li>ఈశాన్యంలో దీపం</li>
+                            <li>తూర్పు వైపు కిటికీలు</li>
+                            <li>ఉత్తరంలో నీటి వనరులు</li>
+                            <li>నైరుతిలో భారీ వస్తువులు</li>
+                            <li>మెట్లు సవ్యదిశలో</li>
+                            <li>లేత రంగులు</li>
+                            <li>మంచి గాలి ప్రవాహం</li>
+                        </ul>
+                    </div>
+                    <div class="donts">
+                        <h4>❌ ఎన్నడూ చేయవద్దు</h4>
+                        <ul style="margin-left: 18px; line-height: 2;">
+                            <li>ఈశాన్యంలో టాయిలెట్</li>
+                            <li>బ్రహ్మస్థానంలో స్తంభాలు</li>
+                            <li>దక్షిణంలో ముఖ్య ద్వారం</li>
+                            <li>పగిలిన అద్దాలు</li>
+                            <li>అవ్యవస్థ, దుమ్ము</li>
+                            <li>చీకటి మూలలు</li>
+                            <li>పాడైన వస్తువులు</li>
+                            <li>నీటి లీకేజీలు</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>వాస్తు పరిష్కారాలు</h3>
+                    <div class="tip-box"><strong>🪔 దీపం:</strong> ఈశాన్యంలో నిత్యం</div>
+                    <div class="tip-box"><strong>🔔 గంట:</strong> ముఖ్య తలుపు వద్ద</div>
+                    <div class="tip-box"><strong>💎 క్రిస్టల్:</strong> ఈశాన్యంలో శక్తికి</div>
+                    <div class="tip-box"><strong>🧂 ఉప్పు:</strong> మూలల్లో ఉప్పు గిన్నెలు</div>
+                    <div class="tip-box"><strong>🪞 అద్దాలు:</strong> ఉత్తరం లేదా తూర్పు గోడల్లో</div>
+                </div>
+            </div>
+
+            <!-- Contact Tab -->
+            <div id="contact" class="tab-content">
+                <div class="contact-card">
+                    <h3>📞 సంప్రదించండి</h3>
+                    <p style="margin: 15px 0; font-size: 1.1em;">వాస్తు సలహాల కోసం మాతో సంప్రదించండి</p>
+                    <div class="contact-info">
+                        <p><strong>📧 ఇమెయిల్:</strong> info@srivastusrujanam.com</p>
+                        <p style="margin-top: 10px;"><strong>📱 ఫోన్:</strong> +91 88977 65382</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>గురించి</h3>
+                    <p style="line-height: 1.8;">శ్రీ వాస్తు సృజనం - పురాతన వాస్తు శాస్త్ర జ్ఞానాన్ని ఆధునిక జీవితానికి అన్వయించే యాప్.</p>
+                    <p style="margin-top: 15px; line-height: 1.8;"><strong>మా సేవలు:</strong></p>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li>గృహ వాస్తు సలహాలు</li>
+                        <li>వేద వాస్తు మార్గదర్శకత్వం</li>
+                        <li>పురాతన వాస్తు అమలు</li>
+                        <li>కార్యాలయ వాస్తు</li>
+                        <li>వాణిజ్య స్థల వాస్తు</li>
+                        <li>వాస్తు దోష పరిష్కారాలు</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+    </script>
+</body>
+</html>
